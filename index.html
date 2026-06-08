@@ -3,201 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>ToolsHub — 100 Free Online Tools</title>
-<meta name="description" content="100 free online tools: image converters, PDF editors, text tools, calculators, generators, checkers. No signup required.">
+<title>Placeholder Image Generator — Free Online Tool</title>
+<meta name="description" content="Generate placeholder images for prototypes">
 <style>
-:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--dim:#8b949e;--accent:#58a6ff;--green:#3fb950;--orange:#d2991d;--radius:8px}
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--dim:#8b949e;--accent:#58a6ff;--green:#3fb950;--radius:8px}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-header{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 20px;position:sticky;top:0;z-index:10}
-header .inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
-header h1{font-size:1.2rem;display:flex;align-items:center;gap:8px}
-header .badge{background:var(--accent);color:#000;padding:2px 8px;border-radius:10px;font-size:0.7rem;font-weight:700}
-.hero{background:var(--surface);border-bottom:1px solid var(--border);padding:40px 20px;text-align:center}
-.hero h2{font-size:1.8rem;margin-bottom:8px}
-.hero p{color:var(--dim);font-size:1rem;max-width:500px;margin:0 auto 16px}
-.hero input{width:100%;max-width:500px;padding:12px 16px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:0.9rem;outline:none}
-.hero input:focus{border-color:var(--accent)}
-.ad-slot{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:14px;text-align:center;max-width:1000px;margin:16px auto;color:var(--dim);font-size:0.78rem}
-main{max-width:1000px;margin:0 auto;padding:20px 16px}
-.category{margin-bottom:32px}
-.category h2{font-size:1.1rem;margin-bottom:12px;display:flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--border)}
-.count{font-size:0.7rem;background:var(--border);color:var(--dim);padding:2px 8px;border-radius:10px;margin-left:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.card{display:flex;flex-direction:column;gap:4px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;transition:all 0.15s}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}
-.card-icon{font-size:1.3rem}
-.card-title{color:var(--text);font-size:0.85rem;font-weight:600}
-.card-desc{color:var(--dim);font-size:0.72rem;line-height:1.4}
-footer{text-align:center;padding:24px;font-size:0.72rem;color:var(--dim);border-top:1px solid var(--border)}
-.bmc-row{text-align:center;margin:20px 0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+header .logo{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:6px}
+header nav{display:flex;gap:8px;flex-wrap:wrap}
+header nav a{color:var(--dim);text-decoration:none;font-size:0.75rem;padding:4px 8px;border-radius:4px}
+header nav a:hover{color:var(--text);background:var(--border)}
+main{flex:1;max-width:860px;width:100%;margin:0 auto;padding:20px 16px}
+.ad-slot{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:14px;text-align:center;margin:0 0 20px;min-height:80px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:var(--dim);font-size:0.78rem}
+.tool-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:16px}
+.tool-box h1{font-size:1.3rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.tool-box .subtitle{color:var(--dim);font-size:0.85rem;margin-bottom:20px}
+label{display:block;font-size:0.8rem;color:var(--dim);margin-bottom:6px;font-weight:600}
+input,textarea,select{width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-family:'SF Mono',Consolas,monospace;font-size:0.85rem;outline:none;margin-bottom:12px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);cursor:pointer;font-size:0.85rem;font-weight:600}
+.btn:hover{opacity:0.85}
+.result-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:14px;font-family:'SF Mono',Consolas,monospace;font-size:0.8rem;white-space:pre-wrap;max-height:300px;overflow-y:auto;min-height:40px}
 .bmc{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:#FFDD00;color:#000;border-radius:20px;text-decoration:none;font-size:0.8rem;font-weight:600}
-nav a{padding:4px 8px;border-radius:4px}
-nav a:hover{background:var(--border)}
+.bmc:hover{opacity:0.85}
+.bmc-row{text-align:center;margin:16px 0}
+footer{text-align:center;padding:20px;font-size:0.72rem;color:var(--dim);border-top:1px solid var(--border);margin-top:auto}
+.category-tag{display:inline-block;padding:2px 8px;background:var(--border);border-radius:10px;font-size:0.7rem;color:var(--dim)}
 </style>
 <script data-cfasync="false" async src="https://a-ads.com/scripts/ads.js" id="_aads_js"></script>
 </head>
 <body>
 <header>
-  <div class="inner">
-    <h1>🛠️ ToolsHub <span class="badge">100 Tools</span></h1>
-    <nav style="display:flex;gap:4px;flex-wrap:wrap">
-      <a href="#Image" style="color:var(--dim);text-decoration:none;font-size:0.72rem">🖼️ Image</a>
-      <a href="#PDF" style="color:var(--dim);text-decoration:none;font-size:0.72rem">📄 PDF</a>
-      <a href="#Text" style="color:var(--dim);text-decoration:none;font-size:0.72rem">📝 Text</a>
-      <a href="#Generator" style="color:var(--dim);text-decoration:none;font-size:0.72rem">⚡ Gen</a>
-      <a href="#Calculator" style="color:var(--dim);text-decoration:none;font-size:0.72rem">🧮 Calc</a>
-      <a href="#Converter" style="color:var(--dim);text-decoration:none;font-size:0.72rem">🔄 Conv</a>
-      <a href="#Checker" style="color:var(--dim);text-decoration:none;font-size:0.72rem">✅ Check</a>
-    </nav>
-  </div>
+  <div class="logo">🏞️ Placeholder Image Generator</div>
+  <nav>
+    <a href="https://andreygorban1582-dev.github.io/tools/">🏠 All</a>
+    <a href="https://andreygorban1582-dev.github.io/tools/password-gen/">🔑 Gen</a>
+  </nav>
 </header>
-<div class="hero">
-  <h2>100 Free Online Tools</h2>
-  <p>Image editors, PDF tools, text utilities, calculators, converters, generators, and checkers — all free, no signup required.</p>
-  <input type="text" id="search" placeholder="🔍 Search all 100 tools... (e.g., PDF, image, password)" oninput="filterTools()">
-</div>
 <main>
-  <div class="ad-slot" data-aa="2305445"><div>📢 <a href="https://a-ads.com?partner=2305445" target="_blank" style="color:var(--accent)">Advertise here</a> — support 100 free tools</div><small style="color:var(--dim)">BTC: bc1qnv7e5lukptuydfs5f...</small></div>
-  <div class="bmc-row"><a href="https://www.buymeacoffee.com/amadeus-tools" class="bmc" target="_blank">☕ Buy me a coffee</a></div>
-
-  <div class="category" id="Image"><h2>🖼️ Image Tools <span class="count">15</span></h2><div class="grid">
-<a href="./img-resize/" class="card"><span class="card-icon">📐</span><span class="card-title">Image Resizer</span><span class="card-desc">Resize images to exact dimensions</span></a>
-<a href="./img-crop/" class="card"><span class="card-icon">✂️</span><span class="card-title">Image Cropper</span><span class="card-desc">Crop to any aspect ratio</span></a>
-<a href="./img-convert/" class="card"><span class="card-icon">🔄</span><span class="card-title">Image Format Converter</span><span class="card-desc">Convert PNG, JPG, WebP, BMP, GIF</span></a>
-<a href="./img-compress/" class="card"><span class="card-icon">📦</span><span class="card-title">Image Compressor</span><span class="card-desc">Compress images up to 90%</span></a>
-<a href="./img-to-base64/" class="card"><span class="card-icon">🔣</span><span class="card-title">Image to Base64</span><span class="card-desc">Convert images to Base64 data URI</span></a>
-<a href="./screenshot-to-pdf/" class="card"><span class="card-icon">📸</span><span class="card-title">Screenshot to PDF</span><span class="card-desc">Paste screenshot → clean PDF</span></a>
-<a href="./img-blur/" class="card"><span class="card-icon">🌫️</span><span class="card-title">Image Blur Tool</span><span class="card-desc">Blur faces, text, sensitive info</span></a>
-<a href="./img-flip/" class="card"><span class="card-icon">🪞</span><span class="card-title">Image Flip & Mirror</span><span class="card-desc">Flip horizontal, vertical, rotate</span></a>
-<a href="./img-rotate/" class="card"><span class="card-icon">🔃</span><span class="card-title">Image Rotator</span><span class="card-desc">Rotate by any angle</span></a>
-<a href="./exif-viewer/" class="card"><span class="card-icon">📋</span><span class="card-title">EXIF Metadata Viewer</span><span class="card-desc">View hidden photo metadata</span></a>
-<a href="./svg-to-png/" class="card"><span class="card-icon">🖼️</span><span class="card-title">SVG to PNG</span><span class="card-desc">Convert vector SVG to PNG</span></a>
-<a href="./heic-to-jpg/" class="card"><span class="card-icon">📱</span><span class="card-title">HEIC to JPG</span><span class="card-desc">Convert iPhone HEIC to JPG</span></a>
-<a href="./webp-to-png/" class="card"><span class="card-icon">🌐</span><span class="card-title">WebP to PNG</span><span class="card-desc">Convert WebP to PNG</span></a>
-<a href="./img-brightness/" class="card"><span class="card-icon">☀️</span><span class="card-title">Image Brightness</span><span class="card-desc">Adjust brightness & contrast</span></a>
-<a href="./img-watermark/" class="card"><span class="card-icon">💧</span><span class="card-title">Image Watermark</span><span class="card-desc">Add watermark protection</span></a>
-</div></div>
-
-<div class="category" id="PDF"><h2>📄 PDF Tools <span class="count">15</span></h2><div class="grid">
-<a href="./pdf-merge/" class="card"><span class="card-icon">📑</span><span class="card-title">PDF Merger</span><span class="card-desc">Combine multiple PDFs</span></a>
-<a href="./pdf-split/" class="card"><span class="card-icon">✂️</span><span class="card-title">PDF Splitter</span><span class="card-desc">Split PDF into pages</span></a>
-<a href="./pdf-compress/" class="card"><span class="card-icon">🗜️</span><span class="card-title">PDF Compressor</span><span class="card-desc">Reduce PDF file size</span></a>
-<a href="./pdf-to-jpg/" class="card"><span class="card-icon">🖼️</span><span class="card-title">PDF to JPG</span><span class="card-desc">Convert PDF pages to JPG</span></a>
-<a href="./jpg-to-pdf/" class="card"><span class="card-icon">📄</span><span class="card-title">JPG to PDF</span><span class="card-desc">Combine images into PDF</span></a>
-<a href="./pdf-remove-pages/" class="card"><span class="card-icon">🗑️</span><span class="card-title">PDF Page Remover</span><span class="card-desc">Delete PDF pages</span></a>
-<a href="./pdf-extract/" class="card"><span class="card-icon">📤</span><span class="card-title">PDF Page Extractor</span><span class="card-desc">Extract specific pages</span></a>
-<a href="./pdf-rotate/" class="card"><span class="card-icon">🔄</span><span class="card-title">PDF Rotator</span><span class="card-desc">Rotate PDF pages</span></a>
-<a href="./pdf-protect/" class="card"><span class="card-icon">🔒</span><span class="card-title">PDF Password Protect</span><span class="card-desc">Encrypt PDF with password</span></a>
-<a href="./pdf-unlock/" class="card"><span class="card-icon">🔓</span><span class="card-title">PDF Unlocker</span><span class="card-desc">Remove PDF password</span></a>
-<a href="./word-to-pdf/" class="card"><span class="card-icon">📝</span><span class="card-title">Word to PDF</span><span class="card-desc">Convert DOCX to PDF</span></a>
-<a href="./pdf-to-text/" class="card"><span class="card-icon">📃</span><span class="card-title">PDF to Text</span><span class="card-desc">Extract text from PDF</span></a>
-<a href="./pdf-number/" class="card"><span class="card-icon">🔢</span><span class="card-title">PDF Page Numberer</span><span class="card-desc">Add page numbers</span></a>
-<a href="./pdf-watermark/" class="card"><span class="card-icon">💧</span><span class="card-title">PDF Watermark</span><span class="card-desc">Add text watermarks</span></a>
-<a href="./pdf-sign/" class="card"><span class="card-icon">✍️</span><span class="card-title">PDF Signature</span><span class="card-desc">Add signature to PDF</span></a>
-</div></div>
-
-<div class="category" id="Text"><h2>📝 Text Tools <span class="count">12</span></h2><div class="grid">
-<a href="./word-counter/" class="card"><span class="card-icon">🔤</span><span class="card-title">Word Counter</span><span class="card-desc">Count words & characters</span></a>
-<a href="./case-converter/" class="card"><span class="card-icon">Aa</span><span class="card-title">Case Converter</span><span class="card-desc">UPPERCASE, lowercase, Title</span></a>
-<a href="./text-sort/" class="card"><span class="card-icon">📊</span><span class="card-title">Text Line Sorter</span><span class="card-desc">Sort lines alphabetically</span></a>
-<a href="./dedupe-lines/" class="card"><span class="card-icon">🧹</span><span class="card-title">Duplicate Remover</span><span class="card-desc">Remove duplicate lines</span></a>
-<a href="./text-replace/" class="card"><span class="card-icon">🔍</span><span class="card-title">Find & Replace</span><span class="card-desc">Search & replace with regex</span></a>
-<a href="./markdown-preview/" class="card"><span class="card-icon">📝</span><span class="card-title">Markdown Preview</span><span class="card-desc">Live Markdown → HTML</span></a>
-<a href="./slug-generator/" class="card"><span class="card-icon">🔗</span><span class="card-title">URL Slug Generator</span><span class="card-desc">SEO-friendly URL slugs</span></a>
-<a href="./word-cloud/" class="card"><span class="card-icon">☁️</span><span class="card-title">Word Cloud Generator</span><span class="card-desc">Visualize keywords</span></a>
-<a href="./morse-code/" class="card"><span class="card-icon">📡</span><span class="card-title">Morse Code Translator</span><span class="card-desc">Text ↔ Morse code</span></a>
-<a href="./text-encrypt/" class="card"><span class="card-icon">🔐</span><span class="card-title">Text Encryptor</span><span class="card-desc">AES encrypt/decrypt</span></a>
-<a href="./random-word/" class="card"><span class="card-icon">🎲</span><span class="card-title">Random Word Generator</span><span class="card-desc">Generate random words</span></a>
-<a href="./char-freq/" class="card"><span class="card-icon">📈</span><span class="card-title">Char Frequency</span><span class="card-desc">Analyze character frequency</span></a>
-</div></div>
-
-<div class="category" id="Generator"><h2>⚡ Generators <span class="count">12</span></h2><div class="grid">
-<a href="./password-gen/" class="card"><span class="card-icon">🔑</span><span class="card-title">Password Generator</span><span class="card-desc">Generate secure passwords</span></a>
-<a href="./uuid-gen/" class="card"><span class="card-icon">🆔</span><span class="card-title">UUID Generator</span><span class="card-desc">Generate UUIDs</span></a>
-<a href="./random-number/" class="card"><span class="card-icon">🎯</span><span class="card-title">Random Number Gen</span><span class="card-desc">Random numbers & dice</span></a>
-<a href="./credit-card-gen/" class="card"><span class="card-icon">💳</span><span class="card-title">Test Credit Cards</span><span class="card-desc">Generate test card numbers</span></a>
-<a href="./name-generator/" class="card"><span class="card-icon">👤</span><span class="card-title">Name Generator</span><span class="card-desc">Generate realistic names</span></a>
-<a href="./css-gradient/" class="card"><span class="card-icon">🎨</span><span class="card-title">CSS Gradient Gen</span><span class="card-desc">Create CSS gradients</span></a>
-<a href="./css-shadow/" class="card"><span class="card-icon">🕶️</span><span class="card-title">Box Shadow Gen</span><span class="card-desc">Design box shadows</span></a>
-<a href="./css-border/" class="card"><span class="card-icon">⭕</span><span class="card-title">Border Radius Gen</span><span class="card-desc">CSS border-radius visual</span></a>
-<a href="./placeholder-img/" class="card"><span class="card-icon">🏞️</span><span class="card-title">Placeholder Image</span><span class="card-desc">Generate placeholder images</span></a>
-<a href="./favicon-gen/" class="card"><span class="card-icon">🌟</span><span class="card-title">Favicon Generator</span><span class="card-desc">Image → favicon.ico</span></a>
-<a href="./schema-gen/" class="card"><span class="card-icon">🏗️</span><span class="card-title">Schema Markup Gen</span><span class="card-desc">JSON-LD schema for SEO</span></a>
-<a href="./robots-gen/" class="card"><span class="card-icon">🤖</span><span class="card-title">robots.txt Gen</span><span class="card-desc">Generate robots.txt</span></a>
-</div></div>
-
-<div class="category" id="Calculator"><h2>🧮 Calculators <span class="count">15</span></h2><div class="grid">
-<a href="./bmi-calc/" class="card"><span class="card-icon">⚖️</span><span class="card-title">BMI Calculator</span><span class="card-desc">Body Mass Index</span></a>
-<a href="./age-calc/" class="card"><span class="card-icon">🎂</span><span class="card-title">Age Calculator</span><span class="card-desc">Exact age in years/days</span></a>
-<a href="./tip-calc/" class="card"><span class="card-icon">💵</span><span class="card-title">Tip Calculator</span><span class="card-desc">Calculate tips & split</span></a>
-<a href="./loan-calc/" class="card"><span class="card-icon">🏦</span><span class="card-title">Loan Calculator</span><span class="card-desc">Monthly payments & interest</span></a>
-<a href="./mortgage-calc/" class="card"><span class="card-icon">🏠</span><span class="card-title">Mortgage Calculator</span><span class="card-desc">Full mortgage breakdown</span></a>
-<a href="./compound-interest/" class="card"><span class="card-icon">📈</span><span class="card-title">Compound Interest</span><span class="card-desc">See money grow over time</span></a>
-<a href="./discount-calc/" class="card"><span class="card-icon">🏷️</span><span class="card-title">Discount Calculator</span><span class="card-desc">Calculate sale prices</span></a>
-<a href="./fuel-cost/" class="card"><span class="card-icon">⛽</span><span class="card-title">Fuel Cost Calculator</span><span class="card-desc">Trip fuel costs</span></a>
-<a href="./pace-calc/" class="card"><span class="card-icon">🏃</span><span class="card-title">Running Pace Calc</span><span class="card-desc">Pace, distance, time</span></a>
-<a href="./calorie-calc/" class="card"><span class="card-icon">🍎</span><span class="card-title">Calorie Calculator</span><span class="card-desc">Daily calorie needs</span></a>
-<a href="./sleep-calc/" class="card"><span class="card-icon">😴</span><span class="card-title">Sleep Cycle Calculator</span><span class="card-desc">Optimal wake times</span></a>
-<a href="./bac-calc/" class="card"><span class="card-icon">🍺</span><span class="card-title">BAC Calculator</span><span class="card-desc">Blood alcohol estimate</span></a>
-<a href="./percentage-calc/" class="card"><span class="card-icon">%</span><span class="card-title">Percentage Calculator</span><span class="card-desc">Quick percentage math</span></a>
-<a href="./date-calc/" class="card"><span class="card-icon">📅</span><span class="card-title">Date Difference</span><span class="card-desc">Days between dates</span></a>
-<a href="./pregnancy-calc/" class="card"><span class="card-icon">🤰</span><span class="card-title">Due Date Calculator</span><span class="card-desc">Pregnancy milestones</span></a>
-</div></div>
-
-<div class="category" id="Converter"><h2>🔄 Converters <span class="count">15</span></h2><div class="grid">
-<a href="./currency-convert/" class="card"><span class="card-icon">💱</span><span class="card-title">Currency Converter</span><span class="card-desc">170+ currencies</span></a>
-<a href="./temp-convert/" class="card"><span class="card-icon">🌡️</span><span class="card-title">Temperature Converter</span><span class="card-desc">°C, °F, Kelvin</span></a>
-<a href="./speed-convert/" class="card"><span class="card-icon">🏎️</span><span class="card-title">Speed Converter</span><span class="card-desc">mph, kph, knots</span></a>
-<a href="./data-convert/" class="card"><span class="card-icon">💾</span><span class="card-title">Data Storage</span><span class="card-desc">Bytes, KB, MB, GB, TB</span></a>
-<a href="./binary-text/" class="card"><span class="card-icon">01</span><span class="card-title">Binary to Text</span><span class="card-desc">Binary ↔ text</span></a>
-<a href="./hex-rgb/" class="card"><span class="card-icon">🎨</span><span class="card-title">HEX to RGB</span><span class="card-desc">Color code conversion</span></a>
-<a href="./rgb-hsl/" class="card"><span class="card-icon">🌈</span><span class="card-title">RGB to HSL</span><span class="card-desc">RGB, HSL, HSV, CMYK</span></a>
-<a href="./roman-numerals/" class="card"><span class="card-icon">🏛️</span><span class="card-title">Roman Numerals</span><span class="card-desc">Numbers ↔ Roman</span></a>
-<a href="./ascii-text/" class="card"><span class="card-icon">⌨️</span><span class="card-title">ASCII to Text</span><span class="card-desc">ASCII codes ↔ text</span></a>
-<a href="./csv-json/" class="card"><span class="card-icon">📊</span><span class="card-title">CSV to JSON</span><span class="card-desc">Convert CSV → JSON</span></a>
-<a href="./json-csv/" class="card"><span class="card-icon">📋</span><span class="card-title">JSON to CSV</span><span class="card-desc">Convert JSON → CSV</span></a>
-<a href="./xml-json/" class="card"><span class="card-icon">🔀</span><span class="card-title">XML to JSON</span><span class="card-desc">XML ↔ JSON</span></a>
-<a href="./unix-timestamp/" class="card"><span class="card-icon">⏰</span><span class="card-title">Unix Timestamp</span><span class="card-desc">Timestamp ↔ date</span></a>
-<a href="./html-entities/" class="card"><span class="card-icon">🏷️</span><span class="card-title">HTML Entities</span><span class="card-desc">Encode/decode HTML</span></a>
-<a href="./url-encode/" class="card"><span class="card-icon">🔗</span><span class="card-title">URL Encoder</span><span class="card-desc">URL encode/decode</span></a>
-</div></div>
-
-<div class="category" id="Checker"><h2>✅ Checkers & Validators <span class="count">16</span></h2><div class="grid">
-<a href="./url-checker/" class="card"><span class="card-icon">✅</span><span class="card-title">URL Validator</span><span class="card-desc">Validate & check URLs</span></a>
-<a href="./email-validator/" class="card"><span class="card-icon">📧</span><span class="card-title">Email Validator</span><span class="card-desc">Validate emails + MX check</span></a>
-<a href="./phone-validator/" class="card"><span class="card-icon">📞</span><span class="card-title">Phone Validator</span><span class="card-desc">Validate phone numbers</span></a>
-<a href="./ip-lookup/" class="card"><span class="card-icon">🌍</span><span class="card-title">IP Lookup</span><span class="card-desc">IP details & location</span></a>
-<a href="./dns-lookup/" class="card"><span class="card-icon">🔍</span><span class="card-title">DNS Lookup</span><span class="card-desc">DNS records check</span></a>
-<a href="./ssl-checker/" class="card"><span class="card-icon">🔒</span><span class="card-title">SSL Checker</span><span class="card-desc">SSL certificate validity</span></a>
-<a href="./http-status/" class="card"><span class="card-icon">🌐</span><span class="card-title">HTTP Status Check</span><span class="card-desc">HTTP response codes</span></a>
-<a href="./user-agent/" class="card"><span class="card-icon">🖥️</span><span class="card-title">User Agent Parser</span><span class="card-desc">Parse browser UA strings</span></a>
-<a href="./domain-age/" class="card"><span class="card-icon">📅</span><span class="card-title">Domain Age Check</span><span class="card-desc">WHOIS domain lookup</span></a>
-<a href="./palindrome/" class="card"><span class="card-icon">🔄</span><span class="card-title">Palindrome Checker</span><span class="card-desc">Check for palindromes</span></a>
-<a href="./password-strength/" class="card"><span class="card-icon">💪</span><span class="card-title">Password Strength</span><span class="card-desc">Test password security</span></a>
-<a href="./grammar-check/" class="card"><span class="card-icon">✍️</span><span class="card-title">Grammar Checker</span><span class="card-desc">Check grammar & spelling</span></a>
-<a href="./plagiarism/" class="card"><span class="card-icon">🔎</span><span class="card-title">Plagiarism Checker</span><span class="card-desc">Detect duplicate content</span></a>
-<a href="./json-validator/" class="card"><span class="card-icon">🧪</span><span class="card-title">JSON Validator</span><span class="card-desc">Validate & format JSON</span></a>
-<a href="./css-validator/" class="card"><span class="card-icon">🎨</span><span class="card-title">CSS Validator</span><span class="card-desc">Validate CSS code</span></a>
-<a href="./meta-checker/" class="card"><span class="card-icon">🏷️</span><span class="card-title">Meta Tag Checker</span><span class="card-desc">Check SEO meta tags</span></a>
-</div></div>
-
+  <div class="ad-slot" data-aa="2305445" data-aadester="1">
+    <div>📢 <a href="https://a-ads.com?partner=2305445" target="_blank" style="color:var(--accent)">Advertise here</a></div>
+    <small>BTC: bc1qnv7e5lukptuydfs5...</small>
+  </div>
+  <div class="tool-box">
+    <h1>🏞️ Placeholder Image Generator <span class="category-tag">Generator</span></h1>
+    <p class="subtitle">Generate placeholder images for prototypes</p>
+    <div id="tool-area">
+      <p style="color:var(--dim);text-align:center;padding:40px 0">⚙️ This tool works entirely in your browser. No data uploaded.</p>
+    </div>
+    <div class="result-box" id="result" style="display:none"></div>
+  </div>
+  <div class="bmc-row">
+    <a href="https://www.buymeacoffee.com/amadeus-tools" class="bmc" target="_blank">☕ Buy me a coffee</a>
+  </div>
 </main>
 <footer>
-  <p>ToolsHub — 100 free online tools. All processing happens in your browser. No data is ever uploaded.</p>
-  <p style="margin-top:4px">© 2026 · <a href="#" style="color:var(--dim)">Privacy</a> · Support BTC: bc1qnv7e5lukptuydfs5...</p>
+  <p>Placeholder Image Generator — Free online tool. All processing happens in your browser.</p>
+  <p style="margin-top:4px"><a href="https://andreygorban1582-dev.github.io/tools/">ToolsHub</a> · © 2026</p>
 </footer>
-<script>
-function filterTools(){
-  const q=document.getElementById('search').value.toLowerCase();
-  document.querySelectorAll('.card').forEach(c=>{
-    c.style.display=q&&!c.textContent.toLowerCase().includes(q)?'none':'';
-  });
-  document.querySelectorAll('.category').forEach(cat=>{
-    const vis=cat.querySelectorAll('.card[style*="display:none"],.card[style*="display: none"]').length;
-    cat.style.display=vis===cat.querySelectorAll('.card').length?'none':'';
-  });
-}
-</script>
 </body>
 </html>
